@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+*.key
+keystore/
+
+.DS_Store
+.idea/
+.vscode/
+
+# Built by forge
+test/chain/out/
+test/chain/cache/
+
+# Specification: kept private, never pushed
+/spec/

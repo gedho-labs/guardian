@@ -1,0 +1,36 @@
+{
+  "name": "gedho-guardian",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The public guardian of Gedho: calls the vault functions that are open to anyone when their conditions are met.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "lint": "eslint . --max-warnings 0 && prettier --check . && pnpm typecheck",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:chain": "cd test/chain && forge build",
+    "test:fork": "FORK=1 vitest run fork"
+  },
+  "dependencies": {
+    "viem": "2.58.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.4",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}
